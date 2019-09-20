@@ -25,8 +25,8 @@ libjpeg-turbo compressed file length is 260kb, cost time is 499ms
 libjpeg-turbo compressed file length is 148kb, cost time is 459ms
 ```
 - 压缩率上
-  - 优化的霍夫曼编码比未优化的高 30%
-  - 算术编码比优化的霍夫曼编码高 40%
+  - **优化的霍夫曼编码比未优化的高 30%**
+  - **算术编码比优化的霍夫曼编码高 40%**
 - 时间消耗上, 优化的霍夫曼编码稍慢
 
 ### 问题探究
