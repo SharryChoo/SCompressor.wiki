@@ -24,7 +24,6 @@ Android 9.0 skia vs libjprg-turbo 2.0.2
 为了更好的体现两者压缩表现, 这里采用了 quality 均设置为 5
 
 #### 一) 未优化的霍夫曼编码
-cinfo.optimize_coding = FLASE;
 ```
 Origin file length is 8284kb
 libjpeg-turbo compressed file length is 433kb, cost time is 456ms
