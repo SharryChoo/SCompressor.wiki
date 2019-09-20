@@ -62,7 +62,9 @@ jpeg_set_defaults(&cinfo);
 cinfo.optimize_coding = TRUE;
 // ...关闭了快速离散余弦, 使用了默认的离散余弦算法
 ```
+了解了 Android 对 libjpeg 的使用思路, 接下来看看如何制定优化方案
 
+### 优化方案
 通过 Android 实现和上面的探究, 我们就可以明确 libjpeg-turbo 在 Android 上的使用场景了
 - 在 Android 7.0 以下的设备, 其 skia 的压缩实现是使用未优化的霍夫曼编码
   - 使用优化的霍夫曼编码提升 30% 的压缩率
