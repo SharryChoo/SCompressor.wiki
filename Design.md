@@ -75,6 +75,8 @@ cinfo.optimize_coding = TRUE;
   - 通过使用算术编码来提升 40% 的压缩率
     - 使用算术编码生成的 jpeg 可能存在兼容性问题
 
+以上的优化采用了时间换空间的思路, 现如今手机的性能日益强劲, 使用毫秒级的时间差异去换取更好的压缩率, 能够加快图片在网络上的传输, 个人认为还是非常值得的
+
 ### 实现代码
 ```
 private static <OutputType, InputType> void qualityCompress(Request<InputType, OutputType> request,
@@ -89,4 +91,3 @@ private static <OutputType, InputType> void qualityCompress(Request<InputType, O
     }
 }
 ```
-以上的优化均采用了时间换空间的思路, 现如今手机的性能日益强劲, 使用毫秒级的时间差异去换取更好的压缩率, 能够加快图片在网络上的传输, 个人认为还是非常值得的
