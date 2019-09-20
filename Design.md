@@ -36,7 +36,7 @@ Skia compressed file length is 260kb, cost time is 178ms
 ##### 效果分析
 从左到右依次为 原图 -> libjpeg -> skia
 
-![未优化的霍夫曼编码](9615A8CB20BA44B586E8266C96AA27F6)
+![未优化的霍夫曼编码](https://i.loli.net/2019/09/20/wrJvb8Kz62f1UTo.png)
 
 效果上两者相差无几
 
@@ -53,7 +53,7 @@ Skia compressed file length is 260kb, cost time is 167ms
 ##### 效果分析
 从左到右依次为 原图 -> libjpeg -> skia
 
-![优化的霍夫曼编码](DAFAA88B54204E1BAA48E27AF5D73BBE)
+![优化的霍夫曼编码](https://i.loli.net/2019/09/20/FcAD8R3LaBTIxyp.png)
 
 效果上两者相差无几
 
@@ -69,7 +69,7 @@ Skia compressed file length is 260kb, cost time is 167ms
 ##### 效果分析
 从左到右依次为 原图 -> libjpeg -> skia
 
-![算术编码](8F0A1DADDD5A4B17A68350958E925546)
+![算术编码](https://i.loli.net/2019/09/20/PpXjZ8LU3E9uOIb.png)
 
 效果上两者相差无几
 
