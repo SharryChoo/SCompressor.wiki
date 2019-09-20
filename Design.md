@@ -1,4 +1,4 @@
-## 前言
+## JPEG 压缩的探究
 Android 的 2D 处理框架为 Skia, 在 JPEG 图像压缩上它链接了 libjpeg-turbo, 不同的是 Google 在不同的 Android 版本上会对其进行相应的优化改动
 - [Android 7.0 以下的设备关闭了优化的霍夫曼编码](http://androidxref.com/6.0.1_r10/xref/external/skia/src/images/SkImageDecoder_libjpeg.cpp#onEncode)
 ```
@@ -18,12 +18,12 @@ cinfo.optimize_coding = TRUE;
 
 这篇文章主要探究一下 Andorid 的 skia 和不同编码方式的 libjpeg-turbo  在执行时间、空间、 以及压缩后效果上的差异
 
-## 性能比较
+### 性能比较
 Android 9.0 skia vs libjprg-turbo 2.0.2
 
 为了更好的体现两者压缩表现, 这里采用了 quality 均设置为 5
 
-### 一) 未优化的霍夫曼编码
+#### 一) 未优化的霍夫曼编码
 cinfo.optimize_coding = FLASE;
 ```
 Origin file length is 8284kb
@@ -33,14 +33,14 @@ Skia compressed file length is 260kb, cost time is 178ms
 - 时间上: Skia 快 3 倍左右
 - 空间上: Skia 比未开启优化的霍夫曼表压缩率高 30% 左右
 
-#### 效果分析
+##### 效果分析
 从左到右依次为 原图 -> libjpeg -> skia
 
 ![未优化的霍夫曼编码](9615A8CB20BA44B586E8266C96AA27F6)
 
 效果上两者相差无几
 
-### 二) 优化的霍夫曼编码
+#### 二) 优化的霍夫曼编码
 cinfo.optimize_coding = FLASE;
 ```
 Origin file length is 8284kb
@@ -50,14 +50,14 @@ Skia compressed file length is 260kb, cost time is 167ms
 - 时间上: Skia 快 3 倍左右
 - 空间上: 完全一致
 
-#### 效果分析
+##### 效果分析
 从左到右依次为 原图 -> libjpeg -> skia
 
 ![优化的霍夫曼编码](DAFAA88B54204E1BAA48E27AF5D73BBE)
 
 效果上两者相差无几
 
-### 三) 算术编码
+#### 三) 算术编码
 ```
 Origin file length is 8284kb
 libjpeg-turbo compressed file length is 148kb, cost time is 459ms
@@ -66,7 +66,7 @@ Skia compressed file length is 260kb, cost time is 167ms
 - **时间上**: Skia 快 3 倍左右
 - **空间上**: 使用算术编码代替霍夫曼进行压缩, 可以看到压缩率提升了 40% 左右
 
-#### 效果分析
+##### 效果分析
 从左到右依次为 原图 -> libjpeg -> skia
 
 ![算术编码](8F0A1DADDD5A4B17A68350958E925546)
@@ -75,7 +75,7 @@ Skia compressed file length is 260kb, cost time is 167ms
 
 这里有一个细节需要注意 win10 自带图片浏览器不支持解码算术编码成的 jpeg 图片, 也就是说**使用算术编码生成的 jpeg 会存在兼容性问题**
 
-### 回顾
+#### 回顾
 - 从压缩速度上: **Android 实现的 Skia 比我们实现的 libjpeg-turbo 快三倍**
 - 从压缩率上: 
   - **算术编码的压缩率最高**
@@ -87,7 +87,7 @@ Skia compressed file length is 260kb, cost time is 167ms
 - 从压缩后的效果上
   - 几乎相同
 
-## 总结
+### 总结
 通过上面的探究, 我们就可以明确 libjpeg-turbo 在 Android 上的使用场景了
 - 在 Android 7.0 以下的设备, 其 skia 的压缩实现是使用未优化的霍夫曼编码
   - 通过使用 libjpeg-turbo 的优化的霍夫曼编码提升 30% 的压缩率
