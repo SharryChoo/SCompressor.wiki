@@ -16,7 +16,7 @@ cinfo.optimize_coding = TRUE;
 // ...关闭了快速离散余弦, 使用了默认的离散余弦算法
 ```
 
-这篇文章主要探究一下 Andorid 的 skia 和不同编码方式的 libjpeg-turbo  在执行时间、空间、 以及压缩后效果上的差异
+这里主要探究一下 Andorid 的 skia 和不同编码方式的 libjpeg-turbo  在执行时间、空间、 以及压缩后效果上的差异
 
 ### 性能比较
 Android 9.0 skia vs libjprg-turbo 2.0.2
