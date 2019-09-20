@@ -1,9 +1,9 @@
-## JPEG 压缩
+## JPEG 压缩优化
 若想将一 RGB 的像素值封装成 JPEG 输出, 主要需要经过如下几步
 
 色彩空间的转化 -> 离散余弦变换DCT -> 数据量化(Quantization) -> 压缩编码
 
-为了更好的实现 JPEG 压缩, 这里主要探究一下**不同的压缩编码在性能上的表现**
+为了更好的实现 JPEG 压缩, 这里主要探究一下**不同的压缩编码在性能上的表现**, 然后再制定 Android 端的优化方案
 
 ## JPEG 压缩编码性能比较
 libjpeg-turbo 支持的编码算法如下
@@ -45,7 +45,7 @@ libjpeg-turbo compressed file length is 148kb, cost time is 459ms
 
 了解优化的霍夫曼编码压缩率更高的原因, 其耗时更久的疑惑也同样得以解决了
 
-## 在 Android 上的使用
+## 在 Android 端的优化
 Android 的 2D 处理框架为 Skia, 在 JPEG 图像压缩上它链接了 libjpeg-turbo, 不同的是 Google 在不同的 Android 版本上的使用方式有所不同
 - [Android 7.0 以下的设备未开启优化的霍夫曼编码](http://androidxref.com/6.0.1_r10/xref/external/skia/src/images/SkImageDecoder_libjpeg.cpp#onEncode)
 ```
